@@ -531,21 +531,29 @@
   line-height: 21px;
 }
 
-.metrics-detail-usage .metrics-workload-meters {
-  margin-bottom: 12px;
-}
-
 .metrics-detail-usage .metrics-button {
   margin-top: 12px;
+}
+
+.metrics-detail-usage .metrics-table {
+  margin-top: 12px;
+}
+
+.metrics-detail-more {
+  margin: 12px 0 0;
+  color: var(--muted, #6c7281);
+}
+
+.metrics-detail-more a {
+  margin-left: 6px;
+  color: var(--link, var(--primary, #3b82f6));
+  font-weight: 700;
+  text-decoration: none;
 }
 
 .metrics-detail-usage > .metrics-muted,
 .metrics-detail-usage > .metrics-error-text {
   margin: 0;
-}
-
-.metrics-detail-usage .metrics-workload-meters .metrics-muted {
-  margin: 0 0 4px;
 }
 
 .metrics-pvc-used {

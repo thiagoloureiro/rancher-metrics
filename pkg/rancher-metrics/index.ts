@@ -42,7 +42,7 @@ export default function(plugin: IPlugin): void {
     {
       name:      'alerthawk-usage',
       label:     'Metrics',
-      weight:    4,
+      weight:    3,
       component: () => import('./components/WorkloadUsage.vue'),
     }
   );

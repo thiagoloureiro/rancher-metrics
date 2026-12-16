@@ -1,17 +1,54 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
-import UsageMeter from './UsageMeter.vue';
 import workloadUsageState from './workload-usage-state';
-import { formatTimestamp } from '../services/metrics';
+import {
+  formatBytesPair,
+  formatCpuPair,
+  formatTimestamp,
+  type PodRollup,
+} from '../services/metrics';
+
+const POD_PREVIEW_LIMIT = 5;
+
+type DetailRoute = {
+  name?: string;
+  params?: Record<string, unknown>;
+  query?: Record<string, unknown>;
+};
 
 export default defineComponent({
   name: 'WorkloadUsageSummary',
 
-  components: { UsageMeter },
-
   mixins: [workloadUsageState],
 
-  methods: { formatTimestamp },
+  computed: {
+    previewPods(): PodRollup[] {
+      return (this.application?.pods || []).slice(0, POD_PREVIEW_LIMIT);
+    },
+
+    hiddenPodCount(): number {
+      const total = this.application?.pods.length || 0;
+
+      return Math.max(0, total - this.previewPods.length);
+    },
+
+    metricsTabTo(): { name?: string; params?: Record<string, unknown>; query?: Record<string, unknown>; hash: string } {
+      const route = (this as unknown as { $route: DetailRoute }).$route;
+
+      return {
+        name:   route.name,
+        params: route.params,
+        query:  route.query,
+        hash:   '#alerthawk-usage',
+      };
+    },
+  },
+
+  methods: {
+    formatTimestamp,
+    formatCpuPair,
+    formatBytesPair,
+  },
 });
 </script>
 
@@ -67,31 +104,39 @@ export default defineComponent({
         No usage sample for this workload.
       </p>
       <template v-else>
-        <div class="metrics-workload-meters">
-          <div>
-            <p class="metrics-muted">
-              CPU
-            </p>
-            <UsageMeter
-              mode="cpu"
-              :used="application.cpuUsageCores"
-              :capacity="application.cpuLimitCores"
-            />
-          </div>
-          <div>
-            <p class="metrics-muted">
-              Memory
-            </p>
-            <UsageMeter
-              :used="application.memoryUsageBytes"
-              :capacity="application.memoryLimitBytes"
-            />
-          </div>
-        </div>
         <p class="metrics-muted">
           {{ application.runningPods }}/{{ application.pods.length }} pods running
           · {{ application.restarts }} restarts
           · updated {{ formatTimestamp(application.updatedAt) }}
+        </p>
+        <table class="metrics-table">
+          <thead>
+            <tr>
+              <th>Pod</th>
+              <th>CPU</th>
+              <th>Memory</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              v-for="pod in previewPods"
+              :key="pod.name"
+            >
+              <td>{{ pod.name }}</td>
+              <td>{{ formatCpuPair(pod.cpuUsageCores, pod.cpuLimitCores) }}</td>
+              <td>{{ formatBytesPair(pod.memoryUsageBytes, pod.memoryLimitBytes) }}</td>
+            </tr>
+          </tbody>
+        </table>
+        <p
+          v-if="hiddenPodCount"
+          class="metrics-detail-more"
+        >
+          {{ hiddenPodCount }} more
+          {{ hiddenPodCount === 1 ? 'pod' : 'pods' }}.
+          <router-link :to="metricsTabTo">
+            Open Metrics
+          </router-link>
         </p>
       </template>
     </template>
