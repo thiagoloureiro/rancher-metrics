@@ -516,6 +516,38 @@
   gap: 16px;
 }
 
+.metrics-detail-usage {
+  margin-bottom: 24px;
+  padding: 16px;
+  border: 1px solid var(--border, #e3e7ee);
+  border-radius: var(--border-radius-md, 8px);
+  background: var(--body-bg, transparent);
+}
+
+.metrics-detail-usage h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 21px;
+}
+
+.metrics-detail-usage .metrics-workload-meters {
+  margin-bottom: 12px;
+}
+
+.metrics-detail-usage .metrics-button {
+  margin-top: 12px;
+}
+
+.metrics-detail-usage > .metrics-muted,
+.metrics-detail-usage > .metrics-error-text {
+  margin: 0;
+}
+
+.metrics-detail-usage .metrics-workload-meters .metrics-muted {
+  margin: 0 0 4px;
+}
+
 .metrics-pvc-used {
   min-width: 168px;
 }

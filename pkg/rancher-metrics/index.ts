@@ -1,5 +1,7 @@
 import { importTypes } from '@rancher/auto-import';
-import { IPlugin, TabLocation, TableColumnLocation } from '@shell/core/types';
+import {
+  IPlugin, PanelLocation, TabLocation, TableColumnLocation,
+} from '@shell/core/types';
 import './assets/metrics.css';
 import extensionRouting from './routing/extension-routing';
 
@@ -28,12 +30,18 @@ export default function(plugin: IPlugin): void {
     }
   );
 
+  plugin.addPanel(
+    PanelLocation.DETAIL_TOP,
+    { resource: WORKLOAD_RESOURCES, mode: ['detail'] },
+    { component: () => import('./components/WorkloadUsageSummary.vue') }
+  );
+
   plugin.addTab(
     TabLocation.RESOURCE_DETAIL,
     { resource: WORKLOAD_RESOURCES },
     {
       name:      'alerthawk-usage',
-      label:     'Usage',
+      label:     'Metrics',
       weight:    4,
       component: () => import('./components/WorkloadUsage.vue'),
     }
