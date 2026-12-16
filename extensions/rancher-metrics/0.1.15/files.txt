@@ -1,0 +1,11 @@
+plugin/package.json
+plugin/rancher-metrics-0.1.15.umd.min.235.js
+plugin/rancher-metrics-0.1.15.umd.min.235.js.map
+plugin/rancher-metrics-0.1.15.umd.min.850.js
+plugin/rancher-metrics-0.1.15.umd.min.850.js.map
+plugin/rancher-metrics-0.1.15.umd.min.94.js
+plugin/rancher-metrics-0.1.15.umd.min.94.js.map
+plugin/rancher-metrics-0.1.15.umd.min.formatters.js
+plugin/rancher-metrics-0.1.15.umd.min.formatters.js.map
+plugin/rancher-metrics-0.1.15.umd.min.js
+plugin/rancher-metrics-0.1.15.umd.min.js.map
